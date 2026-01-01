@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpinShot: Lantern Alley</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="screen-content">
+            <h1 class="game-title">SpinShot</h1>
+            <h2 class="game-subtitle">Lantern Alley</h2>
+            <p class="tagline">Late-night dart stall tucked between sizzling grills and paper lanterns.</p>
+            <div class="story-text">
+                <p>The street is crowded, smoky, and bright. A vendor waves you over to try his battered prize wheel.</p>
+                <p>Spin it, land a perk, and launch darts at hanging prizes before the crowd moves on.</p>
+            </div>
+            <button id="startBtn" class="btn btn-primary">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-container">
+            <!-- Top Section: Wheel & Score -->
+            <div class="top-section">
+                <div class="wheel-section">
+                    <h3>Stall Prize Wheel</h3>
+                    <div class="wheel-container">
+                        <canvas id="wheelCanvas" width="250" height="250"></canvas>
+                        <button id="spinBtn" class="spin-button">Spin</button>
+                    </div>
+                    <div id="wheelEffect" class="wheel-effect">Ready to spin</div>
+                </div>
+                <div class="score-section">
+                    <div class="score-display">
+                        <h3>Score</h3>
+                        <div id="score" class="score-value">0</div>
+                    </div>
+                    <div class="round-display">
+                        <h3>Round</h3>
+                        <div id="round" class="round-value">1</div>
+                    </div>
+                    <div class="combo-display">
+                        <h3>Combo</h3>
+                        <div id="combo" class="combo-value">0x</div>
+                    </div>
+                    <div class="active-effect">
+                        <h3>Active Perk</h3>
+                        <div id="activeEffect" class="effect-text">None</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Section: Game Area -->
+            <div class="game-area">
+                <canvas id="gameCanvas" width="800" height="400"></canvas>
+            </div>
+
+            <!-- Bottom Section: Dart Throw Zone -->
+            <div class="throw-zone">
+                <p id="throwHint" class="throw-hint">Click to throw a dart</p>
+                <div id="dartsLeft" class="darts-left">Darts: <span id="dartCount">5</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="endScreen" class="screen">
+        <div class="screen-content">
+            <h1 class="game-title">Market Closed</h1>
+            <div class="end-stats">
+                <p><strong>Final Score:</strong> <span id="finalScore">0</span></p>
+                <p><strong>Rounds Completed:</strong> <span id="finalRound">0</span></p>
+                <p><strong>Highest Combo:</strong> <span id="finalCombo">0</span>x</p>
+            </div>
+            <button id="restartBtn" class="btn btn-primary">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="wheel.js"></script>
+    <script src="targets.js"></script>
+    <script src="game.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
